@@ -4,6 +4,11 @@
 
 Release headings version the repository; the collector carries its own `scriptVersion`, named in each `mongooseCollect.zsh` bullet.
 
+### Unreleased
+
+- `mongooseCollect.zsh` 0.0.6: Parameters 4, 5, 6 and 8 that still hold a documentation placeholder, such as `/var/log/<your script log>` or `process == "<mdm-agent-process>"`, stop the script before staging, naming the parameter and the placeholder only, instead of building an incomplete bundle
+- README: install the skill in the Claude desktop app (chat or Cowork) under Customize > Skills with `mongoose/` as the ZIP's root folder, and update it by uploading a fresh ZIP, since "Upload new version" under Settings > Plugins has been seen to replace only `SKILL.md`
+
 ### 0.0.2 (14-Nov-2026)
 
 - Add a fictional sample report, `examples/mongoose-sample-report.md`

@@ -82,6 +82,11 @@
 #       characters, without echoing the value; Parameter 6 stops the script before staging
 #       Parameter 7 is accepted only from 1m to 30d (43200m, 720h); otherwise 36h is used
 #
+#   Version 0.0.6, 07-Dec-2026, @bigdoodr
+#       Parameters 4, 5, 6 and 8 that still hold a documentation placeholder, such as
+#       /var/log/<your script log> or process == "<mdm-agent-process>", stop the script before
+#       staging instead of building an incomplete bundle; only the placeholder is echoed
+#
 ####################################################################################################
 
 
@@ -102,7 +107,7 @@ export PATH=/usr/bin:/bin:/usr/sbin:/sbin
 umask 077
 
 # Script Version
-scriptVersion="0.0.5"
+scriptVersion="0.0.6"
 
 # Script Name (prefixes every log line)
 scriptName="Mongoose Collect"
@@ -729,6 +734,22 @@ if [[ $( id -u ) -ne 0 ]]; then
     fatal "This script must be run as root; exiting."
 fi
 preFlight "Running as root; proceeding …"
+
+
+
+# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+# Pre-flight Check: Unreplaced placeholders (Parameters 4, 5, 6 and 8)
+#   A value still holding a documentation placeholder, such as /var/log/<your script log> or
+#   process == "<mdm-agent-process>", stops the script before staging, so an example pasted
+#   unchanged never builds an incomplete bundle. Only the placeholder itself is echoed.
+# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+placeholderPattern='<[[:alpha:]][[:alnum:] _.-]*>'
+for placeholderParam placeholderValue in 4 "${scriptLog}" 5 "${mdmLogParam}" 6 "${outputDir}" 8 "${scriptLogDir}"; do
+    if [[ "${placeholderValue}" =~ ${placeholderPattern} ]]; then
+        fatal "Parameter ${placeholderParam} still holds the placeholder '${MATCH}'; replace it with a real value and run again; exiting."
+    fi
+done
 
 
 
